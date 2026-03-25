@@ -1,0 +1,136 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "gortsplib",
+  "projectDescription": "A full-featured RTSP client and server library for Go, supporting UDP/TCP/multicast transports, secure variants (RTSPS/SRTP), tunneling, and a wide range of RTP payload formats.",
+  "theme": "palm",
+  "primaryColor": "#1a6fd4",
+  "lightColor": "#e8f0fb",
+  "darkColor": "#0d3a7a",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Client",
+            "pages": [
+              "client/overview",
+              "client/playing-streams",
+              "client/recording-streams",
+              "client/transport-options",
+              "client/security"
+            ]
+          },
+          {
+            "group": "Server",
+            "pages": [
+              "server/overview",
+              "server/handling-requests",
+              "server/authentication",
+              "server/security"
+            ]
+          },
+          {
+            "group": "RTP Formats",
+            "pages": [
+              "formats/overview",
+              "formats/video",
+              "formats/audio"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/proxy",
+              "guides/timestamps",
+              "guides/backchannel"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Core Types",
+            "pages": [
+              "api/client",
+              "api/server",
+              "api/server-stream",
+              "api/server-session"
+            ]
+          },
+          {
+            "group": "Packages",
+            "pages": [
+              "api/pkg-description",
+              "api/pkg-format",
+              "api/pkg-base",
+              "api/pkg-auth"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "RTSP client with play (read) and record (write) modes",
+    "RTSP server with handler interface for describe, announce, setup, play, record, and pause events",
+    "UDP, UDP-multicast, and TCP transport support with automatic protocol switching",
+    "Secure variants: RTSPS, SRTP, and SRTCP",
+    "Tunneling over HTTP and WebSocket",
+    "Wide RTP payload format support: H264, H265, AV1, VP8, VP9, AAC, Opus, G711, and more",
+    "PTS and NTP timestamp extraction for inbound packets",
+    "ONVIF back-channel support",
+    "Pause/seek without disconnecting from the server",
+    "Proxy pattern: client and server used together to relay streams"
+  ],
+  "publicApiSurface": [
+    "Client struct",
+    "Client.Start()",
+    "Client.StartPlaying(url)",
+    "Client.StartRecording(url, desc)",
+    "Client.Describe(url)",
+    "Client.SetupAll(baseURL, medias)",
+    "Client.Play(ranges)",
+    "Client.Record()",
+    "Client.WritePacketRTP(media, pkt)",
+    "Client.OnPacketRTPAny(cb)",
+    "Client.OnPacketRTCPAny(cb)",
+    "Client.Close()",
+    "Client.Wait()",
+    "Server struct",
+    "Server.StartAndWait()",
+    "ServerHandler interface",
+    "ServerHandlerOnDescribe interface",
+    "ServerHandlerOnAnnounce interface",
+    "ServerHandlerOnSetup interface",
+    "ServerHandlerOnPlay interface",
+    "ServerHandlerOnRecord interface",
+    "ServerHandlerOnPause interface",
+    "ServerStream struct",
+    "ServerStream.Initialize()",
+    "ServerStream.WritePacketRTP(media, pkt)",
+    "ServerStream.Close()",
+    "ServerSession struct",
+    "ServerSession.OnPacketRTPAny(cb)",
+    "ServerSession.State()",
+    "ServerConn.VerifyCredentials(req, user, pass)",
+    "description.Session struct",
+    "description.Media struct",
+    "format.H264, format.H265, format.AV1, format.VP8, format.VP9",
+    "format.MPEG4Audio, format.Opus, format.G711, format.LPCM",
+    "base.ParseURL(url)",
+    "base.Request, base.Response structs",
+    "pkg/auth — credential validation helpers",
+    "pkg/sdp — SDP parsing"
+  ]
+}
